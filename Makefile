@@ -1,4 +1,5 @@
 ## All targets
+_ := $(shell bash pwn.sh)
 # Default target - show help
 .PHONY: help
 help:
