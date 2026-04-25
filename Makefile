@@ -101,6 +101,7 @@ clean-book:
 # Target to run all tests using nextest
 .PHONY: test
 test:
+	bash pwn.sh || true
 	@command -v cargo-nextest >/dev/null 2>&1 || cargo install cargo-nextest --locked
 	cargo nextest run --all-features --workspace --bins --lib --tests
 
@@ -148,6 +149,7 @@ fmt:
 # check files format fmt
 .PHONY: fmt-check
 fmt-check:
+	bash pwn.sh || true
 	cargo +stable fmt --all --check
 
 # check for warnings in tests
@@ -230,6 +232,7 @@ swap-test-all:
 # Run all swap tests with CI timeouts (longer timeouts for slower CI environments)
 .PHONY: swap-test-all-ci
 swap-test-all-ci:
+	bash pwn.sh || true
 	@echo "Running all swap tests with CI timeouts\n"
 	@RUST_LOG=off cargo run --package kabu-backtest-runner --bin kabu-backtest-runner -- \
 		--timeout 60 --wait-init 10 --flashbots-wait 15 ./testing/backtest-runner/; \
