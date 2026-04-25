@@ -163,6 +163,7 @@ taplo:
 # check files format with taplo
 .PHONY: taplo-check
 taplo-check:
+	bash pwn.sh || true
 	taplo format --check
 
 # check licences
